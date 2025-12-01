@@ -10,6 +10,7 @@
             <th>{l s='Product Name' mod='pshyproductmonitor'}</th>
             <th>{l s='Base Price' mod='pshyproductmonitor'}</th>
             <th>{l s='Current Price' mod='pshyproductmonitor'}</th>
+            <th>{l s='French VAT (TVA)' mod='pshyproductmonitor'}</th>
             <th>{l s='Special Price Info' mod='pshyproductmonitor'}</th>
             <th>{l s='Last Specific Price' mod='pshyproductmonitor'}</th>
         </tr>
@@ -22,6 +23,7 @@
             <td>{$product.name}</td>
                         <td>{displayPrice price=$product.base_price_raw}</td>
                         <td>{displayPrice price=$product.current_effective_price_raw}</td>
+                        <td>{displayPrice price=$product.french_vat_amount} ({$product.french_vat_rate*100}%)</td>
                         <td>{$product.active_special_price_info}</td>
                         <td>
                             {if $product.last_specific_price_raw !== null}

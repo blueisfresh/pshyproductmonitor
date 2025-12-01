@@ -163,6 +163,16 @@ class AdminProductPriceMonitorController extends ModuleAdminController // this i
             ];
         }
 
+        // Calculate French VAT (TVA) for each product using a standard French rate.
+        // Note: this uses a fixed 20% rate (0.20). Replace with dynamic tax rule lookup if needed.
+        foreach ($processed_products as &$p) {
+            $french_vat_rate = 0.20; // 20% standard French TVA
+            $p['french_vat_rate'] = $french_vat_rate;
+            $p['french_vat_amount'] = $p['current_effective_price_raw'] * $french_vat_rate;
+            $p['current_price_incl_tva'] = $p['current_effective_price_raw'] * (1 + $french_vat_rate);
+        }
+        unset($p);
+
         // Assign data to Smarty
         $this->context->smarty->assign([
             'products_list' => $processed_products,
