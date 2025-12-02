@@ -152,6 +152,7 @@ class AdminProductPriceMonitorController extends ModuleAdminController // this i
                 'image_url' => $image_url,
                 'base_price_raw' => (float) $product['current_base_variant_price'],
                 'current_effective_price_raw' => $current_price_final,
+                'has_active_specific_price' => (int) $product['active_specific_price_id'] > 0,
                 'active_special_price_info' => (int) $product['active_specific_price_id'] > 0 ?
                     sprintf(
                         $this->module->l('Special from %s to %s'),
