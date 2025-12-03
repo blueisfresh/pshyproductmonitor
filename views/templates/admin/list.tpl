@@ -44,6 +44,8 @@
             data-current-price="{$product.current_effective_price_raw|floatval}"
             data-has-active="{$product.has_active_specific_price|intval}"
             data-vat="{$product.french_vat_amount|floatval}"
+            data-edit-url="{$product.edit_url|escape:'htmlall':'UTF-8'}"
+            style="cursor: pointer;"
         >
             <td>{$product.id_product}</td>
             <td><img src="{$product.image_url}" alt="{$product.name}" class="img-thumbnail" style="width: 50px; height: 50px;"></td>
@@ -154,5 +156,23 @@
 
     // Run once on load to set count
     applyFilter();
+})();
+</script>
+
+<script>
+(function () {
+    const table = document.querySelector('.panel table');
+    if (!table) return;
+    const rows = Array.from(table.querySelectorAll('tbody tr'));
+    rows.forEach(function (row) {
+        row.addEventListener('click', function (e) {
+            // Avoid intercepting clicks on links or buttons if added later
+            if (e.target && (e.target.closest('a') || e.target.closest('button'))) return;
+            const url = row.getAttribute('data-edit-url');
+            if (url) {
+                window.open(url, '_blank');
+            }
+        });
+    });
 })();
 </script>

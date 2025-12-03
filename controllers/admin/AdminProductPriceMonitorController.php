@@ -150,6 +150,15 @@ class AdminProductPriceMonitorController extends ModuleAdminController // this i
                 'id_product' => $id_product,
                 'name' => $product['product_name'],
                 'image_url' => $image_url,
+                'edit_url' => $this->context->link->getAdminLink(
+                    'AdminProducts',
+                    true,
+                    [],
+                    [
+                        'id_product' => $id_product,
+                        'updateproduct' => 1,
+                    ]
+                ),
                 'base_price_raw' => (float) $product['current_base_variant_price'],
                 'current_effective_price_raw' => $current_price_final,
                 'has_active_specific_price' => (int) $product['active_specific_price_id'] > 0,
