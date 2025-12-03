@@ -20,6 +20,13 @@ class AdminProductPriceMonitorController extends ModuleAdminController // this i
         }
     }
 
+
+    public function index()
+    {
+        $this->content .= $this->renderList(); // Append our custom list to the content
+        return parent::index();
+    }
+
     public function renderList()
     {
         // Get current language and shop IDs
@@ -76,7 +83,10 @@ class AdminProductPriceMonitorController extends ModuleAdminController // this i
                 AND sp_active.id_shop IN (0, ' . (int) $id_shop . ')
                 AND sp_active.id_currency IN (0, ' . (int) $this->context->currency->id . ')
                 AND sp_active.id_country IN (0, ' . (int) $this->context->country->id . ')
-                AND NOW() BETWEEN sp_active.`from` AND sp_active.`to`
+                AND (
+                    (sp_active.`from` IS NULL OR sp_active.`from` = "0000-00-00 00:00:00" OR sp_active.`from` <= NOW())
+                    AND (sp_active.`to` IS NULL OR sp_active.`to` = "0000-00-00 00:00:00" OR sp_active.`to` >= NOW())
+                )
             LEFT JOIN
                 ' . _DB_PREFIX_ . 'specific_price sp_prev
                 ON sp_prev.id_product = p.id_product
@@ -84,12 +94,12 @@ class AdminProductPriceMonitorController extends ModuleAdminController // this i
                 AND sp_prev.id_shop IN (0, ' . (int) $id_shop . ')
                 AND sp_prev.id_currency IN (0, ' . (int) $this->context->currency->id . ')
                 AND sp_prev.id_country IN (0, ' . (int) $this->context->country->id . ')
-                AND sp_prev.`to` < NOW()
+                AND sp_prev.`to` <> "0000-00-00 00:00:00" AND sp_prev.`to` < NOW()
             GROUP BY
                 p.id_product
             ORDER BY
                 p.id_product ASC
-            LIMIT 100
+            LIMIT 1000
         ';
 
         $products_data = Db::getInstance()->executeS($sql);
